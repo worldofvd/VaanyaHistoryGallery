@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapestry of the Past — Chapter 2 Companion</title>
+<style>
+  :root{
+    --parchment:#f2ead9;
+    --parchment-deep:#e6dabf;
+    --ink:#2c2418;
+    --ink-soft:#5a4f3d;
+    --seal-red:#8c2f1f;
+    --gold:#a97a2f;
+    --rule:#c9b98d;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+    background:
+      radial-gradient(ellipse at top left, rgba(169,122,47,0.10), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(140,47,31,0.08), transparent 55%),
+      var(--parchment);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  header.masthead{
+    text-align:center;
+    padding:34px 20px 22px;
+    border-bottom:3px double var(--gold);
+    background:var(--parchment-deep);
+  }
+  .eyebrow{
+    letter-spacing:0.32em;
+    font-size:11px;
+    text-transform:uppercase;
+    color:var(--seal-red);
+    font-family:Georgia, serif;
+    font-weight:700;
+  }
+  h1.title{
+    margin:8px 0 4px;
+    font-size:clamp(26px,4vw,40px);
+    font-weight:400;
+    letter-spacing:0.01em;
+  }
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:14px;
+    font-style:italic;
+  }
+  main{
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+  }
+  /* ---------- MENU VIEW ---------- */
+  #menuView .hint{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    margin-bottom:22px;
+    letter-spacing:0.02em;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:14px;
+  }
+  .card-btn{
+    text-align:left;
+    background:#fffaf0;
+    border:1px solid var(--rule);
+    border-left:6px solid var(--accent,#8c2f1f);
+    border-radius:4px;
+    padding:14px 14px 12px;
+    cursor:pointer;
+    font-family:inherit;
+    color:var(--ink);
+    box-shadow:0 1px 2px rgba(44,36,24,0.06);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-height:88px;
+  }
+  .card-btn:hover, .card-btn:focus-visible{
+    transform:translateY(-2px);
+    box-shadow:0 6px 14px rgba(44,36,24,0.14);
+    outline:none;
+  }
+  .card-num{
+    font-size:11px;
+    color:var(--accent,#8c2f1f);
+    font-weight:700;
+    letter-spacing:0.08em;
+  }
+  .card-title{
+    font-size:15.5px;
+    line-height:1.3;
+  }
+  .card-page{
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:auto;
+  }
+  /* ---------- DETAIL VIEW ---------- */
+  #detailView{ display:none; }
+  .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--seal-red);
+    color:#fdf6e8;
+    border:none;
+    padding:10px 18px;
+    border-radius:3px;
+    font-size:14px;
+    cursor:pointer;
+    font-family:inherit;
+    letter-spacing:0.03em;
+    margin-bottom:24px;
+  }
+  .back-btn:hover{ background:#6f2317; }
+  .detail-card{
+    background:#fffaf0;
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 4px 16px rgba(44,36,24,0.10);
+  }
+  .detail-head{
+    background:var(--accent,#8c2f1f);
+    color:#fdf6e8;
+    padding:22px 26px;
+    position:relative;
+  }
+  .detail-eyebrow{
+    font-size:11px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    opacity:0.85;
+  }
+  .detail-pageref{
+    position:absolute;
+    top:22px; right:26px;
+    background:rgba(253,246,232,0.18);
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+  }
+  .detail-title{
+    font-size:clamp(22px,3.4vw,30px);
+    margin:6px 0 0;
+    font-weight:400;
+  }
+  .detail-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;height:34px;
+    border:2px solid rgba(253,246,232,0.7);
+    border-radius:50%;
+    font-size:14px;
+    margin-bottom:10px;
+  }
+  .detail-body{
+    padding:28px 26px 8px;
+  }
+  .detail-figref{
+    font-size:12px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:18px;
+  }
+  .explanation-label{
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent,#8c2f1f);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .explanation-text{
+    font-size:16.5px;
+    line-height:1.65;
+    color:var(--ink);
+  }
+  .detail-footer{
+    padding:16px 26px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--rule);
+    margin-top:20px;
+  }
+  .nav-arrow{
+    background:none;
+    border:1px solid var(--rule);
+    padding:8px 16px;
+    border-radius:3px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:13px;
+    color:var(--ink);
+  }
+  .nav-arrow:hover{ background:var(--parchment-deep); }
+  .card-count{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  footer.colophon{
+    text-align:center;
+    padding:22px;
+    font-size:11px;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+  }
+  @media (max-width:480px){
+    .grid{ grid-template-columns:1fr 1fr; }
+    .detail-pageref{ position:static; display:inline-block; margin-top:8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">Exploring Society · India and Beyond · Grade 8, Part 1</div>
+  <h1 class="title">Tapestry of the Past</h1>
+  <div class="subtitle">Chapter 2 — Reshaping India's Political Map · Companion Cards</div>
+</header>
+
+<main>
+
+  <div id="menuView">
+    <div class="hint">Tap any card below to read its explanation. Use "Back to all topics" to return here.</div>
+    <div class="grid" id="cardGrid"></div>
+  </div>
+
+  <div id="detailView">
+    <button class="back-btn" onclick="showMenu()">&#8592; Back to all topics</button>
+    <div class="detail-card">
+      <div class="detail-head" id="detailHead">
+        <div class="detail-pageref" id="detailPageref"></div>
+        <div class="detail-num" id="detailNum"></div>
+        <div class="detail-eyebrow">Tapestry of the Past · Chapter 2</div>
+        <h2 class="detail-title" id="detailTitle"></h2>
+      </div>
+      <div class="detail-body">
+        <div class="detail-figref" id="detailFigref"></div>
+        <div class="explanation-label">Explanation</div>
+        <p class="explanation-text" id="detailText"></p>
+      </div>
+      <div class="detail-footer">
+        <button class="nav-arrow" onclick="navCard(-1)">&#8592; Previous</button>
+        <span class="card-count" id="cardCount"></span>
+        <button class="nav-arrow" onclick="navCard(1)">Next &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="colophon">Exploring Society: India and Beyond | Grade 8 Part 1 — Chapter 2 QR Companion Cards</footer>
+
+<script>
+const PALETTE = ["#8c2f1f","#a55b1f","#6d4f8c","#556b5f","#a97a2f","#2d5a7a","#2f7a5e","#7a3d24","#5c3d7a","#2d4a6b"];
+
+const CARDS = [
+{n:1,title:"Why Delhi? The Birth of a Capital",page:"Page 21 · Fig. 2.1",fig:"Refer to Page 21 · Fig. 2.1 in the textbook for the original figure",text:"Let's talk about Delhi. In 1192, King Prithviraj Chauhan was defeated, and soon after, Qutub-ud-din Aibak founded what we now call the Delhi Sultanate. From this moment on, Delhi became the beating heart of northern India's politics for centuries. Keep this date in mind — 1192 — because everything in this chapter flows from it!"},
+{n:2,title:"Reading the Timeline: 1200 to 1800",page:"Page 22 · Fig. 2.2",fig:"Refer to Page 22 · Fig. 2.2 in the textbook for the original figure",text:"Imagine history as a relay race. First, the Delhi Sultanate takes the baton in 1206. Then the Vijayanagara Empire rises in the south in 1336. The Mughals grab the baton in 1526. And finally, the Sikh Empire forms in 1799! Six centuries, one long race of power passing from hand to hand across India."},
+{n:3,title:"Map Talk: Shrinking Borders",page:"Page 24 · Fig. 2.3",fig:"Refer to Page 24 · Fig. 2.3 in the textbook for the original figure",text:"Look closely at two maps in your mind — the Tughlaq Empire in 1335, stretching huge and proud, and the Lodi Empire in 1479, much smaller. What happened? Regional kingdoms like the Eastern Gangas and Hoysalas pushed back, and new sultanates broke away. Empires don't just grow — they shrink too, and maps tell that story perfectly."},
+{n:4,title:"Stones with a Story",page:"Page 25 · Fig. 2.4–2.5",fig:"Refer to Page 25 · Fig. 2.4–2.5 in the textbook for the original figure",text:"Did you know the Qutub Minar complex hides a secret in its walls? The Quwwat-ul-Islam mosque nearby was built using materials from twenty-seven destroyed Hindu and Jain temples. Every carved stone you see there once belonged to a different sacred building. Architecture, in this case, literally carries the memory of conquest."},
+{n:5,title:"Sikander Sani: The Second Alexander",page:"Page 26 · Fig. 2.6",fig:"Refer to Page 26 · Fig. 2.6 in the textbook for the original figure",text:"Meet Ala-ud-din Khilji, a ruler so confident he minted coins calling himself 'Sikander Sani' — the second Alexander! He raided across north and central India, fought off massive Mongol invasions, and sent his general Malik Kafur deep into the south. Big ambition, bigger ego — and a coin to prove it."},
+{n:6,title:"Two Bold (and Failed) Experiments",page:"Page 27 · Fig. 2.7",fig:"Refer to Page 27 · Fig. 2.7 in the textbook for the original figure",text:"Muhammad bin Tughlaq had two giant ideas. First, he moved his entire capital from Delhi to Daulatabad — over a thousand kilometres away — and then moved it back! Second, he introduced token currency, cheap copper coins valued like silver. Clever in theory, chaotic in practice. Ambition without good planning can really backfire."},
+{n:7,title:"The Kingdom Delhi Couldn't Take",page:"Page 29 · Fig. 2.8",fig:"Refer to Page 29 · Fig. 2.8 in the textbook for the original figure",text:"Not every kingdom fell to Delhi. The Eastern Ganga ruler Narasimhadeva the First defended Kalinga fiercely, even defeating the Sultanate's own governor of Bengal! To celebrate his victories, he built the magnificent Sun Temple at Konark. Sometimes the best monuments are born from moments of fierce independence."},
+{n:8,title:"Hoy! Sala! A Dynasty's Name",page:"Page 30 · Fig. 2.9",fig:"Refer to Page 30 · Fig. 2.9 in the textbook for the original figure",text:"Here's a folk tale I love. A young man named Sala once fought off a lion to protect his guru. His guru shouted, 'Hoy! Sala!' — meaning 'Strike, Sala!' And that's how the Hoysala dynasty got its name. They went on to build the breathtaking temples of Belur and Halebidu. Not bad for a legend that started with one brave moment!"},
+{n:9,title:"36 Kilometres of Stone",page:"Page 31 · Fig. 2.10",fig:"Refer to Page 31 · Fig. 2.10 in the textbook for the original figure",text:"Picture a wall so long it could stretch across an entire city — thirty-six kilometres, to be exact! That's Kumbhalgarh Fort, built by Rana Kumbha in the Aravalli hills. Surrounded by forest and steep slopes, it was nearly impossible to attack. Sometimes geography is the best defence a kingdom can have."},
+{n:10,title:"A Hare, a Hound, and an Empire",page:"Page 32 · Fig. 2.11",fig:"Refer to Page 32 · Fig. 2.11 in the textbook for the original figure",text:"Two brothers, Harihara and Bukka, once saw something strange near Hampi — a hare turning around to chase a pack of hounds! Their guru Vidyaranya called it a sign of courage and told them to build their capital right there. That's how the mighty Vijayanagara Empire began — with one unexpected, hopeful little story."},
+{n:11,title:"Five Sultanates from One",page:"Page 33 · Fig. 2.12",fig:"Refer to Page 33 · Fig. 2.12 in the textbook for the original figure",text:"The Bahmani Sultanate once ruled much of the Deccan — until it broke apart into five smaller states: Bijapur, Golconda, Berar, Ahmednagar, and Bidar. Each was led by a former governor who declared independence. One big sultanate became five rivals, all jostling for power in the same region."},
+{n:12,title:"Pillars That Sing",page:"Page 34 · Fig. 2.13",fig:"Refer to Page 34 · Fig. 2.13 in the textbook for the original figure",text:"At the Vitthala Temple in Vijayanagara, there are pillars carved so precisely that when you tap their smaller columns, they actually produce musical notes! These are the famous 'musical pillars.' Built under Krishnadevaraya, they show just how far art and engineering came together during the empire's golden age."},
+{n:13,title:"A Visitor's Diary from Vijayanagara",page:"Page 35 · Fig. 2.14",fig:"Refer to Page 35 · Fig. 2.14 in the textbook for the original figure",text:"A Portuguese traveller named Domingo Paes once visited Vijayanagara and was stunned. He said the city seemed as large and beautiful as Rome itself, full of gardens, lakes, and busy markets. Portuguese traders were especially welcomed because they sold prized horses — and the king didn't want those horses ending up with his enemies!"},
+{n:14,title:"Gunpowder Changes Everything",page:"Page 36 · Fig. 2.15",fig:"Refer to Page 36 · Fig. 2.15 in the textbook for the original figure",text:"In 1526, something new entered Indian warfare — cannons and matchlock guns. At the First Battle of Panipat, Babur used this gunpowder technology to defeat Ibrahim Lodi. It wasn't just a battle of armies anymore; it was a battle of technology. And it ended the Delhi Sultanate for good, opening the door to the Mughal Empire."},
+{n:15,title:"A Conqueror's Diary",page:"Page 37 · Babur and India",fig:"Refer to Page 37 · Babur and India in the textbook for the original figure",text:"Babur wrote his own memoir, the Baburnama, and it's full of contradictions. He adored birds, fruit trees, and poetry — but he also built towers of skulls from defeated cities. He even said India was a 'country of few charms,' yet stayed anyway, drawn by its gold, silver, and countless skilled artisans. People in history are rarely simple."},
+{n:16,title:"Honour, Resistance, and Memory",page:"Page 38 · What is Jauhar?",fig:"Refer to Page 38 · What is Jauhar? in the textbook for the original figure",text:"This is a heavier moment in our story. When the Chittorgarh Fort finally fell to Akbar's army after months of resistance, hundreds of Rajput women chose jauhar — entering fire together rather than face capture. It's remembered as an act of final resistance and honour. We listen to stories like this with respect, and we remember that these events belong to the past, not to us today."},
+{n:17,title:"Watch the Empire Grow and Shrink",page:"Page 39 · Fig. 2.16",fig:"Refer to Page 39 · Fig. 2.16 in the textbook for the original figure",text:"Compare two moments: the Mughal Empire under Akbar in 1605, and under Aurangzeb in 1700. The territory grew enormously! But notice something else too — new regional powers like the Marathas, the Sikhs, and the Ahoms were rising at the very same time, quietly reshaping the map from the edges inward."},
+{n:18,title:"Sulh-i-kul: Peace With All",page:"Page 40 · Fig. 2.17",fig:"Refer to Page 40 · Fig. 2.17 in the textbook for the original figure",text:"Akbar once said something remarkable: 'Formerly I persecuted men into conformity with my faith and deemed it Islam. As I grew in knowledge, I was overwhelmed with shame.' He abolished the jizya tax, welcomed scholars of every faith into his court, and promoted sulh-i-kul — peace with all. A ruler who chose to grow and change."},
+{n:19,title:"A House of Translation",page:"Page 41 · Fig. 2.18",fig:"Refer to Page 41 · Fig. 2.18 in the textbook for the original figure",text:"At Fatehpur Sikri, Akbar set up something beautiful — a 'house of translation.' Here, great Sanskrit texts like the Mahabharata, the Ramayana, and the Bhagavad Gita were translated into Persian. Despite being illiterate himself, Akbar was endlessly curious about ideas from every tradition. Curiosity, it turns out, doesn't need literacy — just an open mind."},
+{n:20,title:"One Story, Two Languages",page:"Page 42 · Fig. 2.19",fig:"Refer to Page 42 · Fig. 2.19 in the textbook for the original figure",text:"Imagine the Ramayana, painted in delicate Persian miniature style, showing Rama chasing the golden deer. This single image captures something wonderful about this era — Sanskrit stories, Persian language, and Mughal painting techniques all blending together into something entirely new. Culture rarely stays in just one box."},
+{n:21,title:"Alamgir: Conqueror of the World",page:"Page 44 · Fig. 2.20",fig:"Refer to Page 44 · Fig. 2.20 in the textbook for the original figure",text:"After defeating his brothers and imprisoning his own father, Aurangzeb crowned himself emperor and took the title 'Alamgir' — conqueror of the world. He expanded the Mughal Empire to its largest size ever, but spent his final twenty-five years fighting endless wars in the Deccan. Even his own letters near the end sound exhausted and uncertain."},
+{n:22,title:"The Queen Who Would Not Be Captured",page:"Page 46 · Fig. 2.21",fig:"Refer to Page 46 · Fig. 2.21 in the textbook for the original figure",text:"Rani Durgavati ruled the Garha kingdom wisely, commanding twenty thousand soldiers and a thousand elephants. When Akbar's general attacked in 1564, she rode into battle herself, even while wounded. Rather than be captured, she took her own life on the battlefield at just forty years old. She's remembered today as a symbol of courage and pride."},
+{n:23,title:"Guerrilla in the Hills",page:"Page 47 · Fig. 2.22–2.23",fig:"Refer to Page 47 · Fig. 2.22–2.23 in the textbook for the original figure",text:"At the Battle of Haldighati in 1576, the Mughal army had the upper hand — but Maharana Pratap escaped! For years afterward, he fought a guerrilla resistance from the Aravalli hills, helped enormously by the Bhils, who knew the terrain like no one else. Their loyalty is honoured forever in the Mewar emblem itself."},
+{n:24,title:"The River That Defeated an Empire",page:"Page 49 · Fig. 2.24–2.25",fig:"Refer to Page 49 · Fig. 2.24–2.25 in the textbook for the original figure",text:"At the Battle of Saraighat in 1671, ten thousand Ahom soldiers, led by the brilliant commander Lachit Borphukan, defeated a Mughal force three times their size. How? They knew the Brahmaputra River, its boats, and its currents better than anyone. Even the Mughal general admitted he'd never seen such versatile warriors anywhere else in India."},
+{n:25,title:"From Faith to Khalsa",page:"Page 51 · Fig. 2.26",fig:"Refer to Page 51 · Fig. 2.26 in the textbook for the original figure",text:"This is a journey of resilience. Guru Nanak began Sikhism as a message of equality and compassion. But after Guru Arjan and later Guru Tegh Bahadur were both killed by Mughal rulers, Guru Gobind Singh founded the Khalsa in 1699 — a brotherhood devoted to justice, equality, and the defence of faith. A peaceful movement that learned, when it had to, how to stand and fight."},
+{n:26,title:"Ranks, Records, and Revenue",page:"Page 54 · Fig. 2.28",fig:"Refer to Page 54 · Fig. 2.28 in the textbook for the original figure",text:"Akbar's empire ran on careful systems. Officers called mansabdars were ranked and required to maintain set numbers of horses, elephants, and troops — so an army could be raised quickly without one giant permanent force. Meanwhile, his finance minister Todar Mal surveyed crop yields across the whole empire to make tax collection fairer and more efficient."},
+{n:27,title:"How Ordinary India Worked",page:"Page 55–56 · Fig. 2.29–2.30",fig:"Refer to Page 55–56 · Fig. 2.29–2.30 in the textbook for the original figure",text:"Beyond kings and battles, everyday India hummed with activity. Persian wheels drew water to irrigate fields. Temples managed land grants and funded trade. And the hundi system let merchants transfer money across kingdoms without ever carrying a single coin — a clever ancestor of modern banking, built entirely on trust."}
+];
+
+let currentIndex = 0;
+
+function buildMenu(){
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  CARDS.forEach((c, i)=>{
+    const color = PALETTE[i % PALETTE.length];
+    const btn = document.createElement('button');
+    btn.className = 'card-btn';
+    btn.style.setProperty('--accent', color);
+    btn.onclick = ()=>openCard(i);
+    btn.innerHTML = `<span class="card-num">CARD ${String(c.n).padStart(2,'0')}</span>
+                      <span class="card-title">${c.title}</span>
+                      <span class="card-page">${c.page}</span>`;
+    grid.appendChild(btn);
+  });
+}
+
+function openCard(i){
+  currentIndex = i;
+  renderDetail();
+  document.getElementById('menuView').style.display = 'none';
+  document.getElementById('detailView').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderDetail(){
+  const c = CARDS[currentIndex];
+  const color = PALETTE[currentIndex % PALETTE.length];
+  document.getElementById('detailHead').style.setProperty('--accent', color);
+  document.getElementById('detailPageref').textContent = c.page;
+  document.getElementById('detailNum').textContent = c.n;
+  document.getElementById('detailTitle').textContent = c.title;
+  document.getElementById('detailFigref').textContent = c.fig;
+  document.getElementById('detailText').textContent = c.text;
+  document.getElementById('cardCount').textContent = `Card ${c.n} of ${CARDS.length}`;
+}
+
+function navCard(dir){
+  currentIndex = (currentIndex + dir + CARDS.length) % CARDS.length;
+  renderDetail();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showMenu(){
+  document.getElementById('detailView').style.display = 'none';
+  document.getElementById('menuView').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildMenu();
+</script>
+
+</body>
+</html>
